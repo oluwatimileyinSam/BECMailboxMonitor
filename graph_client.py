@@ -1,8 +1,8 @@
-"""Read-only Microsoft Graph client for inbox messages."""
+"""Read-only Microsoft Graph client for inbox messages and inbox rules."""
 
 import logging
 from datetime import datetime, timedelta, timezone
-from urllib.parse import urlparse
+from urllib.parse import quote, urlparse
 
 import requests
 
@@ -60,6 +60,28 @@ class GraphClient:
             limit=limit,
         )
 
+    # ---------- inbox rules ----------
+
+    def get_inbox_rules(self, account):
+        """Return every inbox rule in the signed-in mailbox."""
+        return self._get_all(
+            account,
+            f"{GRAPH_BASE_URL}/me/mailFolders/inbox/messageRules",
+        )
+
+    def get_folder_name(self, account, folder_id):
+        """Turn a folder ID from a 'move to folder' rule into its display name."""
+        if not folder_id:
+            return None
+
+        url = f"{GRAPH_BASE_URL}/me/mailFolders/{quote(str(folder_id), safe='')}"
+        try:
+            data = self._get_json(account, url, params={"$select": "displayName"})
+        except GraphAPIError:
+            LOGGER.warning("Could not read the name of a rule's target folder.")
+            return None
+        return data.get("displayName")
+
     # ---------- shared helpers ----------
 
     def _headers(self, account, extra_headers=None):
@@ -91,7 +113,8 @@ class GraphClient:
         if response.status_code == 403:
             raise GraphAPIError(
                 "Microsoft Graph said 403 Forbidden. Check that the app "
-                "registration has the Mail.Read permission."
+                "registration has the Mail.Read and MailboxSettings.Read "
+                "permissions, then run: python3 bec_monitor.py connect"
             )
         if response.status_code != 200:
             raise GraphAPIError(
