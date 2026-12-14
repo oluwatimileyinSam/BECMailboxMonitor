@@ -1,0 +1,42 @@
+[
+  {
+    "id": "MSG-1",
+    "subject": "Team lunch on Friday",
+    "from": {"emailAddress": {"name": "Ada", "address": "ada@contoso.example"}},
+    "sender": {"emailAddress": {"name": "Ada", "address": "ada@contoso.example"}},
+    "replyTo": [],
+    "receivedDateTime": "2026-12-14T09:10:00Z",
+    "bodyPreview": "Shall we do lunch on Friday at 1pm?",
+    "body": {"contentType": "text", "content": "Shall we do lunch on Friday at 1pm?"}
+  },
+  {
+    "id": "MSG-2",
+    "subject": "Invoice INV-2291 for November",
+    "from": {"emailAddress": {"name": "Supplier Billing", "address": "billing@supplier.example"}},
+    "sender": {"emailAddress": {"name": "Supplier Billing", "address": "billing@supplier.example"}},
+    "replyTo": [],
+    "receivedDateTime": "2026-12-14T09:20:00Z",
+    "bodyPreview": "Please find attached invoice INV-2291. Payment is due in 30 days.",
+    "body": {"contentType": "text", "content": "Please find attached invoice INV-2291. Payment is due in 30 days."}
+  },
+  {
+    "id": "MSG-3",
+    "subject": "URGENT: updated bank details for invoice INV-2291",
+    "from": {"emailAddress": {"name": "Supplier Billing", "address": "billing@supplier.example"}},
+    "sender": {"emailAddress": {"name": "Supplier Billing", "address": "billing@supplier.example"}},
+    "replyTo": [{"emailAddress": {"name": "Supplier Billing", "address": "supplier.billing@freemail.example"}}],
+    "receivedDateTime": "2026-12-14T09:45:00Z",
+    "bodyPreview": "Our bank details have changed. Please send the payment today to the new account.",
+    "body": {"contentType": "text", "content": "Hello, our bank details have changed due to an audit. Please send the payment for invoice INV-2291 today to the new bank account below. I am in a meeting, reply by email only. Thanks."}
+  },
+  {
+    "id": "MSG-4",
+    "subject": "Quick favour",
+    "from": {"emailAddress": {"name": "CEO", "address": "ceo@contoso.example"}},
+    "sender": {"emailAddress": {"name": "CEO", "address": "ceo.office@freemail.example"}},
+    "replyTo": [],
+    "receivedDateTime": "2026-12-14T10:05:00Z",
+    "bodyPreview": "I need you to buy 5 gift cards for a client. Keep this between us.",
+    "body": {"contentType": "text", "content": "I need you to buy 5 gift cards for a client urgently. Keep this between us. Scratch the codes and send me a photo."}
+  }
+]
