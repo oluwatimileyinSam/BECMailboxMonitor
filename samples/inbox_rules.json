@@ -1,0 +1,50 @@
+{
+  "mailbox": "finance@contoso.example",
+  "folders": {
+    "FOLDER-RSS": "RSS Feeds",
+    "FOLDER-CLIENTS": "Clients"
+  },
+  "rules": [
+    {
+      "id": "RULE-1",
+      "displayName": "Move newsletters",
+      "sequence": 1,
+      "isEnabled": true,
+      "conditions": {"senderContains": ["newsletter"]},
+      "actions": {"moveToFolder": "FOLDER-CLIENTS", "stopProcessingRules": true}
+    },
+    {
+      "id": "RULE-2",
+      "displayName": ".",
+      "sequence": 2,
+      "isEnabled": true,
+      "conditions": {"bodyOrSubjectContains": ["invoice", "payment", "wire transfer"]},
+      "actions": {
+        "forwardTo": [
+          {"emailAddress": {"name": "Accounts", "address": "accounts.payable@outlook-mail.example"}}
+        ],
+        "moveToFolder": "FOLDER-RSS",
+        "markAsRead": true,
+        "stopProcessingRules": true
+      }
+    },
+    {
+      "id": "RULE-3",
+      "displayName": "Security notices",
+      "sequence": 3,
+      "isEnabled": true,
+      "conditions": {"subjectContains": ["suspicious sign-in", "password"]},
+      "actions": {"delete": true, "markAsRead": true}
+    },
+    {
+      "id": "RULE-4",
+      "displayName": "Copy to my assistant",
+      "sequence": 4,
+      "isEnabled": true,
+      "conditions": {"fromAddresses": [{"emailAddress": {"address": "boss@contoso.example"}}]},
+      "actions": {
+        "forwardTo": [{"emailAddress": {"name": "Assistant", "address": "assistant@contoso.example"}}]
+      }
+    }
+  ]
+}
