@@ -1,0 +1,13 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Local settings and secrets (never commit these)
+.env
+*.sqlite3
+*.log
+
+# macOS
+.DS_Store
