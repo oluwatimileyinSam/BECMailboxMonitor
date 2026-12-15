@@ -1,5 +1,7 @@
 # BEC Mailbox Monitor
 
+[![tests](https://github.com/oluwatimileyinSam/BECMailboxMonitor/actions/workflows/tests.yml/badge.svg)](https://github.com/oluwatimileyinSam/BECMailboxMonitor/actions)
+
 A read-only Python tool that watches a Microsoft 365 or Outlook.com mailbox for signs of **Business Email Compromise (BEC)** and sends alerts to Telegram.
 
 BEC is the fraud where an attacker takes over (or imitates) a mailbox and tricks a company into paying money to the wrong bank account. It usually has no malware, so normal email filters often miss it.
